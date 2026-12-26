@@ -4,7 +4,7 @@ Jeu de plateformes 2D nerveux inspiré de l'esprit de **Rayman Legends** (person
 
 ## Téléchargement direct (Samsung / Android)
 
-- **APK installable (`v1.0.0`)** : [MaddiLegends.apk](https://github.com/ibrahimbls810/maddi-legends/releases/download/v1.0.0/MaddiLegends.apk)
+- **APK installable (`v1.0.0`)** : [MaddiLegends.apk](https://raw.githubusercontent.com/ibrahimbls810/maddi-legends/main/dist/MaddiLegends.apk)
 - Compatibilité : Android 7.0 (`minSdk 24`) à Android 15+ (`targetSdk 35`) — compatible tous appareils Samsung Galaxy (ARM64, ARMv7, x86_64)
 - Taille : ~330 Ko, hors ligne, plein écran paysage, contrôles tactiles multi-touch, sauvegarde locale persistante.
 
@@ -30,4 +30,4 @@ Jeu de plateformes 2D nerveux inspiré de l'esprit de **Rayman Legends** (person
 Le script utilise `aapt2`, `javac`, `d8`, `zipalign` et `apksigner` (Android SDK Build-Tools 35.0.0 + platform android-35).
 
 ## التحميل على هواتف سامسونج (أندرويد)
-حمّل الملف مباشرة من رابط [MaddiLegends.apk](https://github.com/ibrahimbls810/maddi-legends/releases/download/v1.0.0/MaddiLegends.apk)، ثم افتحه من **ملفاتي ← التنزيلات** واسمح بالتثبيت من مصادر غير معروفة (أو أوقف *الحاجز التلقائي* مؤقتًا في إعدادات الأمان على One UI إن ظهر تحذير).
+حمّل الملف مباشرة من رابط [MaddiLegends.apk](https://raw.githubusercontent.com/ibrahimbls810/maddi-legends/main/dist/MaddiLegends.apk)، ثم افتحه من **ملفاتي ← التنزيلات** واسمح بالتثبيت من مصادر غير معروفة (أو أوقف *الحاجز التلقائي* مؤقتًا في إعدادات الأمان على One UI إن ظهر تحذير).

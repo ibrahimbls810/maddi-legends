@@ -516,52 +516,195 @@
   }
 
   .touch-cluster {
+    position: relative;
     display: flex;
-    gap: 10px;
+    gap: 14px;
     align-items: flex-end;
     pointer-events: auto;
   }
 
   .t-btn {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    border: 2.5px solid rgba(255, 224, 128, 0.65);
-    background: rgba(22, 16, 28, 0.52);
+    position: relative;
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    border: 3px solid rgba(255, 224, 128, 0.85);
+    background: linear-gradient(180deg, rgba(66, 48, 34, 0.78) 0%, rgba(28, 18, 22, 0.84) 100%);
     color: var(--cream);
-    font-size: 22px;
+    font-family: inherit;
+    font-size: 16px;
     font-weight: 900;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(4px);
+    gap: 2px;
+    backdrop-filter: blur(6px);
     touch-action: none;
+    box-shadow:
+      0 6px 0 rgba(18, 10, 14, 0.72),
+      0 10px 22px rgba(0, 0, 0, 0.48),
+      inset 0 2px 0 rgba(255, 248, 214, 0.38);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .t-btn::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 14%;
+    right: 14%;
+    height: 30%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  .t-btn svg {
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
+    pointer-events: none;
+  }
+
+  .t-btn .t-lbl {
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
   }
 
   .t-btn:active, .t-btn.pressed {
-    background: rgba(255, 212, 71, 0.42);
-    transform: scale(0.93);
+    transform: translateY(3px) scale(0.94);
+    filter: brightness(1.18);
+    box-shadow:
+      0 2px 0 rgba(18, 10, 14, 0.75),
+      0 4px 12px rgba(0, 0, 0, 0.45),
+      inset 0 0 14px rgba(255, 232, 130, 0.45);
   }
 
+  /* Directional arrows (Left & Right keep exact bottom-left spot) */
+  .t-btn.dir {
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    border-color: rgba(255, 212, 71, 0.88);
+    background: linear-gradient(180deg, rgba(96, 66, 28, 0.76) 0%, rgba(38, 24, 18, 0.84) 100%);
+  }
+
+  .t-btn.dir svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Down / Slam button moved cleanly above Left & Right */
+  .t-btn.down {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+    border-color: #ff6b78;
+    background: linear-gradient(180deg, rgba(168, 42, 62, 0.78) 0%, rgba(72, 18, 30, 0.86) 100%);
+    box-shadow:
+      0 5px 0 rgba(48, 10, 18, 0.78),
+      0 10px 20px rgba(0, 0, 0, 0.48),
+      0 0 16px rgba(255, 92, 108, 0.25),
+      inset 0 2px 0 rgba(255, 220, 224, 0.36);
+  }
+
+  .t-btn.down:active, .t-btn.down.pressed {
+    transform: translateX(-50%) translateY(3px) scale(0.93);
+    box-shadow:
+      0 2px 0 rgba(48, 10, 18, 0.8),
+      0 4px 12px rgba(255, 92, 108, 0.45),
+      inset 0 0 14px rgba(255, 160, 170, 0.45);
+  }
+
+  .t-btn.down svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .t-btn.down .t-lbl {
+    font-size: 11px;
+  }
+
+  /* Jump (big glossy emerald circle in exact bottom-right corner) */
   .t-btn.jump {
-    width: 68px;
-    height: 68px;
-    border-color: #62e391;
-    font-size: 16px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border-color: #6df5a1;
+    border-width: 3.5px;
+    background: linear-gradient(180deg, rgba(44, 176, 98, 0.82) 0%, rgba(18, 86, 48, 0.88) 100%);
+    box-shadow:
+      0 6px 0 rgba(10, 48, 28, 0.82),
+      0 12px 26px rgba(0, 0, 0, 0.5),
+      0 0 18px rgba(98, 227, 145, 0.28),
+      inset 0 2px 0 rgba(220, 255, 232, 0.42);
   }
 
+  .t-btn.jump svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .t-btn.jump .t-lbl {
+    font-size: 15px;
+  }
+
+  /* Punch (bold fiery amber squircle right next to Jump) */
   .t-btn.punch {
-    width: 60px;
-    height: 60px;
-    border-color: #ff9d2e;
-    font-size: 16px;
+    width: 78px;
+    height: 78px;
+    border-radius: 26px;
+    border-color: #ffb84d;
+    border-width: 3px;
+    background: linear-gradient(180deg, rgba(222, 118, 26, 0.82) 0%, rgba(114, 46, 12, 0.88) 100%);
+    box-shadow:
+      0 6px 0 rgba(62, 24, 6, 0.8),
+      0 10px 22px rgba(0, 0, 0, 0.48),
+      0 0 16px rgba(255, 157, 46, 0.26),
+      inset 0 2px 0 rgba(255, 240, 200, 0.4);
   }
 
+  .t-btn.punch svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .t-btn.punch .t-lbl {
+    font-size: 13px;
+  }
+
+  /* Murfy helper (glowing cyan crystal rounded square next to Punch) */
   .t-btn.murfy {
-    width: 48px;
-    height: 48px;
-    border-color: #55e2ff;
-    font-size: 14px;
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    border-color: #66ecff;
+    border-width: 3px;
+    background: linear-gradient(180deg, rgba(32, 162, 194, 0.82) 0%, rgba(16, 72, 96, 0.88) 100%);
+    box-shadow:
+      0 5px 0 rgba(8, 38, 52, 0.8),
+      0 10px 20px rgba(0, 0, 0, 0.46),
+      0 0 14px rgba(85, 226, 255, 0.28),
+      inset 0 2px 0 rgba(220, 252, 255, 0.4);
+  }
+
+  .t-btn.murfy svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .t-btn.murfy .t-lbl {
+    font-size: 13px;
   }
 
   /* Toast Banner */
@@ -643,17 +786,26 @@
       padding: 4px 12px;
       gap: 6px 12px;
     }
-    .t-btn {
-      width: 56px;
-      height: 56px;
+    .t-btn.dir {
+      width: 74px;
+      height: 74px;
+    }
+    .t-btn.down {
+      width: 64px;
+      height: 64px;
+      bottom: calc(100% + 12px);
     }
     .t-btn.jump {
-      width: 68px;
-      height: 68px;
+      width: 88px;
+      height: 88px;
     }
     .t-btn.punch {
-      width: 60px;
-      height: 60px;
+      width: 76px;
+      height: 76px;
+    }
+    .t-btn.murfy {
+      width: 62px;
+      height: 62px;
     }
   }
 </style>
@@ -761,15 +913,43 @@
 
   <!-- Mobile / Touch Controls -->
   <div id="touch-controls">
-    <div class="touch-cluster">
-      <button class="t-btn" id="tb-left" aria-label="Left">◀</button>
-      <button class="t-btn" id="tb-right" aria-label="Right">▶</button>
-      <button class="t-btn" id="tb-down" aria-label="Slam">▼</button>
+    <div class="touch-cluster touch-left">
+      <button class="t-btn down" id="tb-down" aria-label="Slam">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4v14"/><path d="M6 12l6 6 6-6"/>
+        </svg>
+        <span class="t-lbl">هبوط</span>
+      </button>
+      <button class="t-btn dir" id="tb-left" aria-label="Left">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15.8 4.8a1.6 1.6 0 0 1 2.2 1.5v11.4a1.6 1.6 0 0 1-2.5 1.3l-8.2-5.7a1.6 1.6 0 0 1 0-2.6l8.5-5.9z"/>
+        </svg>
+      </button>
+      <button class="t-btn dir" id="tb-right" aria-label="Right">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8.2 4.8a1.6 1.6 0 0 0-2.2 1.5v11.4a1.6 1.6 0 0 0 2.5 1.3l8.2-5.7a1.6 1.6 0 0 0 0-2.6L8.2 4.8z"/>
+        </svg>
+      </button>
     </div>
-    <div class="touch-cluster">
-      <button class="t-btn murfy" id="tb-murfy" aria-label="Murfy">E</button>
-      <button class="t-btn punch" id="tb-punch" aria-label="Punch">لكمة</button>
-      <button class="t-btn jump" id="tb-jump" aria-label="Jump">قفز</button>
+    <div class="touch-cluster touch-right">
+      <button class="t-btn murfy" id="tb-murfy" aria-label="Murfy">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 6.2L21 10.6l-5.2 4 1.8 6.4L12 17.5 6.4 21l1.8-6.4L3 10.6l6.6-2.4L12 2z"/>
+        </svg>
+        <span class="t-lbl">E</span>
+      </button>
+      <button class="t-btn punch" id="tb-punch" aria-label="Punch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 3L4 14h6l-1 7 11-12h-6l-1-6z" fill="currentColor" fill-opacity="0.35"/>
+        </svg>
+        <span class="t-lbl">لكمة</span>
+      </button>
+      <button class="t-btn jump" id="tb-jump" aria-label="Jump">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 15l6-6 6 6"/><path d="M6 20l6-6 6 6" opacity="0.6"/>
+        </svg>
+        <span class="t-lbl">قفز</span>
+      </button>
     </div>
   </div>
 </div>
